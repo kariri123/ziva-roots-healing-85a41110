@@ -52,6 +52,19 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				/* Nature-inspired colors */
+				earth: {
+					primary: 'hsl(var(--earth-primary))',
+					secondary: 'hsl(var(--earth-secondary))'
+				},
+				nature: {
+					green: 'hsl(var(--nature-green))',
+					'green-light': 'hsl(var(--nature-green-light))'
+				},
+				warm: {
+					terracotta: 'hsl(var(--warm-terracotta))',
+					golden: 'hsl(var(--golden-earth))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -62,6 +75,15 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			backgroundImage: {
+				'gradient-earth': 'var(--gradient-earth)',
+				'gradient-nature': 'var(--gradient-nature)',
+				'gradient-warm': 'var(--gradient-warm)'
+			},
+			boxShadow: {
+				'earth': 'var(--shadow-earth)',
+				'soft': 'var(--shadow-soft)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

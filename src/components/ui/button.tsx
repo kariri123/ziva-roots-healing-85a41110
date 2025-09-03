@@ -18,6 +18,9 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        earth: "bg-gradient-earth text-white hover:shadow-earth transition-all duration-300",
+        nature: "bg-nature-green text-white hover:bg-nature-green/90 shadow-soft",
+        warm: "bg-warm-terracotta text-white hover:bg-warm-terracotta/90",
       },
       size: {
         default: "h-10 px-4 py-2",
