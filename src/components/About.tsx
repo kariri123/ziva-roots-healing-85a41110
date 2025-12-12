@@ -1,27 +1,33 @@
+import { Link } from "react-router-dom";
 import healingImage from "@/assets/healing-hands.jpg";
 import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
 
 const About = () => {
   const services = [
     {
       title: "Roots & Origin Identification",
       description: "Helping individuals and communities discover and reconnect with their ancestral heritage and cultural identity.",
-      icon: "🌳"
+      icon: "🌳",
+      link: "/services/roots-origin"
     },
     {
       title: "Community Trauma Healing",
       description: "Facilitating healing processes that address historical and contemporary trauma within communities.",
-      icon: "🤝"
+      icon: "🤝",
+      link: "/services/community-healing"
     },
     {
       title: "Natural Law Appreciation",
       description: "Teaching and practicing the wisdom of natural laws that govern sustainable living and harmony.",
-      icon: "🍃"
+      icon: "🍃",
+      link: "/services/natural-law"
     },
     {
       title: "Agroecology & Landscaping",
       description: "Transforming landscapes through sustainable agricultural practices that honor traditional knowledge.",
-      icon: "🌱"
+      icon: "🌱",
+      link: "/services/agroecology"
     }
   ];
 
@@ -34,7 +40,7 @@ const About = () => {
             Our Sacred Work
           </h2>
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-            Ziva Kwawakabva Trust is dedicated to helping people rediscover their roots 
+            Ziva Kwawakabva is dedicated to helping people rediscover their roots 
             while fostering healing, sustainability, and connection to the natural world.
           </p>
         </div>
@@ -69,17 +75,23 @@ const About = () => {
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, index) => (
-            <Card key={index} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/20 transition-all duration-300">
-              <CardContent className="p-6 text-center">
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h4 className="text-xl font-semibold text-white mb-3">
-                  {service.title}
-                </h4>
-                <p className="text-white/80 leading-relaxed">
-                  {service.description}
-                </p>
-              </CardContent>
-            </Card>
+            <Link to={service.link} key={index}>
+              <Card className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/20 transition-all duration-300 h-full group cursor-pointer">
+                <CardContent className="p-6 text-center">
+                  <div className="text-4xl mb-4">{service.icon}</div>
+                  <h4 className="text-xl font-semibold text-white mb-3">
+                    {service.title}
+                  </h4>
+                  <p className="text-white/80 leading-relaxed mb-4">
+                    {service.description}
+                  </p>
+                  <div className="flex items-center justify-center gap-2 text-white/70 group-hover:text-white transition-colors">
+                    <span className="text-sm">Learn more</span>
+                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </div>
