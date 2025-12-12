@@ -3,16 +3,18 @@ import About from "@/components/About";
 import Community from "@/components/Community";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 
 const Index = () => {
   return (
-    <main className="overflow-x-hidden">
+    <div className="min-h-screen">
+      <Navbar />
       <Hero />
       <About />
       <Community />
       <Contact />
       <Footer />
-    </main>
+    </div>
   );
 };
 

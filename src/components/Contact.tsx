@@ -1,12 +1,12 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import JoinForm from "./JoinForm";
 
 const Contact = () => {
   const contactMethods = [
     {
       icon: "📧",
       title: "Email Us",
-      content: "info@zivakwawakabva.org",
+      content: "enquiries@zivakwawakabva.co.zw",
       description: "Reach out for inquiries about our programs"
     },
     {
@@ -24,7 +24,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="py-20 px-6 bg-gradient-earth">
+    <section id="contact" className="py-20 px-6 bg-gradient-earth">
       <div className="max-w-4xl mx-auto text-center">
         {/* Header */}
         <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
@@ -60,9 +60,13 @@ const Contact = () => {
             Whether you're seeking to understand your roots, heal from trauma, 
             or learn sustainable practices, we invite you to connect with our community.
           </p>
-          <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary">
-            Get Started
-          </Button>
+          <JoinForm
+            trigger={
+              <button className="inline-flex items-center justify-center px-8 py-3 text-lg font-medium border-2 border-white text-white rounded-md hover:bg-white hover:text-primary transition-all duration-300">
+                Get Started
+              </button>
+            }
+          />
         </div>
       </div>
     </section>

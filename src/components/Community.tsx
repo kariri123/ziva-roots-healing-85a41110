@@ -1,6 +1,6 @@
 import communityImage from "@/assets/community-healing.jpg";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import JoinForm from "./JoinForm";
 
 const Community = () => {
   const testimonials = [
@@ -22,7 +22,7 @@ const Community = () => {
   ];
 
   return (
-    <section className="py-20 px-6 bg-background">
+    <section id="community" className="py-20 px-6 bg-background">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
@@ -49,9 +49,7 @@ const Community = () => {
               Through shared experiences and mutual support, we create spaces where 
               healing becomes a collective journey rather than an individual struggle.
             </p>
-            <Button variant="nature" size="lg">
-              Join Our Community
-            </Button>
+            <JoinForm />
           </div>
           <div className="order-1 lg:order-2">
             <img 
