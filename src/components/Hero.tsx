@@ -1,4 +1,4 @@
-import sankofa from "@/assets/sankofa.jpg";
+import SANKOFA from "@/assets/SANKOFA.jpg";
 import { Button } from "@/components/ui/button";
 import JoinForm from "./JoinForm";
 
@@ -11,7 +11,7 @@ const Hero = () => {
         >
             {/* Background Image */}
             <img
-                src={sankofa}
+                src={SANKOFA}
                 alt=""
                 aria-hidden={true}
                 decoding="async"
