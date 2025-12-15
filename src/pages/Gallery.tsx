@@ -4,30 +4,30 @@ import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-import roots1 from "@/assets/gallery/roots-1.jpg";
-import roots2 from "@/assets/gallery/roots-2.jpg";
-import healing1 from "@/assets/gallery/healing-1.jpg";
-import healing2 from "@/assets/gallery/healing-2.jpg";
+import community2 from "@/assets/gallery/community2.jpg";
+import community from "@/assets/gallery/community.jpg";
+import seeds1 from "@/assets/gallery/seeds1.jpg";
+import seeds2 from "@/assets/gallery/seeds2.jpg";
 import naturalLaw1 from "@/assets/gallery/natural-law-1.jpg";
 import naturalLaw2 from "@/assets/gallery/natural-law-2.jpg";
-import agroecology1 from "@/assets/gallery/agroecology-1.jpg";
-import agroecology2 from "@/assets/gallery/agroecology-2.jpg";
+import  manure1 from "@/assets/gallery/manure1.jpg"; // New image 1
+import holistic from "@/assets/gallery/holistic.jpg"; // New image 2
 
 const categories = [
   {
     id: "roots",
-    name: "Roots & Origin Identification",
+    name: "Community",
     images: [
-      { src: roots1, alt: "Discovering ancestral heritage through traditional artifacts" },
-      { src: roots2, alt: "Elders sharing stories with younger generation" },
+      { src: community2, alt: "Discovering ancestral heritage through community dialogue" },
+      { src: community, alt: "Elders in the community" },
     ],
   },
   {
     id: "healing",
-    name: "Community Trauma Healing",
+    name: "Seeds ",
     images: [
-      { src: healing1, alt: "Community healing circle at sunset" },
-      { src: healing2, alt: "Therapeutic healing workshop session" },
+      { src: seeds1, alt: "Community seed showcasing" },
+      { src: seeds2, alt: "variety seeds showcasing" },
     ],
   },
   {
@@ -42,8 +42,8 @@ const categories = [
     id: "agroecology",
     name: "Agroecology & Landscaping",
     images: [
-      { src: agroecology1, alt: "Sustainable organic farming" },
-      { src: agroecology2, alt: "Permaculture food forest harvesting" },
+      { src: manure1, alt: "Sustainable organic manure" },
+      { src: holistic, alt: "Permaculture " },
     ],
   },
 ];

@@ -89,13 +89,7 @@ const CommunityHealing = () => {
           </div>
 
           {/* Image Section */}
-          <div className="mb-16">
-            <img
-              src={healing2}
-              alt="Therapeutic healing workshop"
-              className="w-full h-80 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
+
 
           {/* CTA */}
           <div className="text-center bg-gradient-nature rounded-2xl p-10">

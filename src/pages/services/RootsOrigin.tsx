@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JoinForm from "@/components/JoinForm";
 import { Button } from "@/components/ui/button";
-import roots1 from "@/assets/gallery/roots-1.jpg";
+import rootsc from "@/assets/gallery/rootsc.jpg";
 import roots2 from "@/assets/gallery/roots-2.jpg";
 
 const RootsOrigin = () => {
@@ -15,7 +15,7 @@ const RootsOrigin = () => {
         {/* Hero Section */}
         <div className="relative h-[50vh] min-h-[400px]">
           <img
-            src={roots1}
+            src={rootsc}
             alt="Roots and Origin Identification"
             className="w-full h-full object-cover"
           />
@@ -89,13 +89,7 @@ const RootsOrigin = () => {
           </div>
 
           {/* Image Section */}
-          <div className="mb-16">
-            <img
-              src={roots2}
-              alt="Elders sharing ancestral stories"
-              className="w-full h-80 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
+
 
           {/* CTA */}
           <div className="text-center bg-gradient-nature rounded-2xl p-10">

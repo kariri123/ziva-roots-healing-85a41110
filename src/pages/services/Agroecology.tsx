@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JoinForm from "@/components/JoinForm";
 import { Button } from "@/components/ui/button";
-import agroecology1 from "@/assets/gallery/agroecology-1.jpg";
+import h2 from "@/assets/gallery/h2.jpg";
 import agroecology2 from "@/assets/gallery/agroecology-2.jpg";
 
 const Agroecology = () => {
@@ -15,8 +15,8 @@ const Agroecology = () => {
         {/* Hero Section */}
         <div className="relative h-[50vh] min-h-[400px]">
           <img
-            src={agroecology1}
-            alt="Agroecology and Landscaping"
+            src={h2}
+            alt="Landscape, Holistic Management"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
@@ -89,13 +89,7 @@ const Agroecology = () => {
           </div>
 
           {/* Image Section */}
-          <div className="mb-16">
-            <img
-              src={agroecology2}
-              alt="Permaculture food forest"
-              className="w-full h-80 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
+
 
           {/* CTA */}
           <div className="text-center bg-gradient-nature rounded-2xl p-10">
