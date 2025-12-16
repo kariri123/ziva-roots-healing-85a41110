@@ -54,7 +54,18 @@ const JoinForm = ({ trigger }: JoinFormProps) => {
             }`
         );
 
-        window.location.href = `mailto:joinus@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
+        const mailtoUrl = `mailto:joinus@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
+
+        try {
+            // Use top-level navigation to avoid iframe restrictions when possible
+            if (window.top && window.top !== window) {
+                window.top.location.href = mailtoUrl;
+            } else {
+                window.location.href = mailtoUrl;
+            }
+        } catch {
+            window.location.href = mailtoUrl;
+        }
 
         toast({
             title: "Email client opened",
