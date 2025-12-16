@@ -57,12 +57,8 @@ const JoinForm = ({ trigger }: JoinFormProps) => {
         const to = encodeURIComponent("joinus@zivakwawakabva.co.zw");
         const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
 
-        // Open Gmail compose in a new tab (more reliable than mailto in embedded previews)
-        const opened = window.open(gmailUrl, "_blank", "noopener,noreferrer");
-
-        if (!opened) {
-            window.location.href = gmailUrl;
-        }
+        // Open Gmail compose in a new tab, keeping the site open
+        window.open(gmailUrl, "_blank", "noopener,noreferrer");
 
         toast({
             title: "Gmail compose opened",
