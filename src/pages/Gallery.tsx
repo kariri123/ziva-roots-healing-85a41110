@@ -40,7 +40,7 @@ const categories = [
   },
   {
     id: "agroecology",
-    name: "Agroecology & Landscaping",
+    name: "Landscaping & Holistic Management",
     images: [
       { src: manure1, alt: "Sustainable organic manure" },
       { src: holistic, alt: "Permaculture " },

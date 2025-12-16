@@ -30,7 +30,7 @@ const Agroecology = () => {
                 Back to Home
               </Link>
               <h1 className="text-4xl md:text-6xl font-bold text-foreground">
-                Agroecology & Landscaping
+        Landscaping & Holistic Management
               </h1>
             </div>
           </div>
@@ -39,9 +39,7 @@ const Agroecology = () => {
         {/* Content */}
         <div className="max-w-4xl mx-auto px-6 py-16">
           <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-            We transform landscapes through sustainable agricultural practices that 
-            honor traditional knowledge. Our approach combines ancient wisdom with 
-            modern ecological understanding to create thriving, regenerative systems.
+              We regenerate landscapes through biodynamic and holistic land management practices that honor indigenous and traditional knowledge. Our approach weaves ancestral wisdom with modern ecological science to design living landscapes that are resilient, productive, and in balance with nature.
           </p>
 
           {/* What We Offer */}
@@ -52,18 +50,16 @@ const Agroecology = () => {
                 Permaculture Design
               </h3>
               <p className="text-muted-foreground">
-                Creating self-sustaining food systems and landscapes that 
-                work with nature's patterns for maximum productivity.
+                  Designing self-sustaining food systems and living landscapes that align with nature’s rhythms, fostering vitality, balance, and lasting productivity.
               </p>
             </div>
             <div className="bg-muted/50 rounded-2xl p-6">
               <TreeDeciduous className="text-primary w-10 h-10 mb-4" />
               <h3 className="text-xl font-semibold text-foreground mb-2">
-                Food Forest Development
+                  Holistic Food Forest Management
               </h3>
               <p className="text-muted-foreground">
-                Establishing multi-layered edible ecosystems that provide 
-                abundant food while regenerating the land.
+                  Cultivating multi-layered edible ecosystems that nourish people and land, enhancing soil vitality and long-term ecological balance.
               </p>
             </div>
             <div className="bg-muted/50 rounded-2xl p-6">
