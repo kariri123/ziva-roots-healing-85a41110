@@ -1,4 +1,4 @@
-import community2 from "@/assets/community-healing.jpg";
+import community from "@/assets/community.jpg";
 import { Card, CardContent } from "@/components/ui/card";
 import JoinForm from "./JoinForm";
 
@@ -85,7 +85,7 @@ const Community = () => {
                     {/* Image */}
                     <figure className="order-1 lg:order-2">
                         <img
-                            src={community2}
+                            src={community}
                             alt="Community gathering under an acacia tree for healing ceremony"
                             loading="lazy"
                             className="
