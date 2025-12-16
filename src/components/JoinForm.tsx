@@ -57,8 +57,8 @@ const JoinForm = ({ trigger }: JoinFormProps) => {
         window.location.href = `mailto:joinus@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
 
         toast({
-            title: "Email client opened",
-            description: "Please send the email to complete your request.",
+            title: "Sent successfully!",
+            description: "Our team will be in touch soon.",
         });
 
         setFormData({ name: "", email: "", phone: "", message: "" });
