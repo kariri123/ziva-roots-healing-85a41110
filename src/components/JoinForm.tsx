@@ -56,15 +56,19 @@ const JoinForm = ({ trigger }: JoinFormProps) => {
 
         const mailtoUrl = `mailto:joinus@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
 
-        try {
-            // Use top-level navigation to avoid iframe restrictions when possible
-            if (window.top && window.top !== window) {
-                window.top.location.href = mailtoUrl;
-            } else {
-                window.location.href = mailtoUrl;
-            }
-        } catch {
-            window.location.href = mailtoUrl;
+        // Note: Some embedded previews (iframes) can block direct mailto navigation.
+        // Opening it as a new tab/window is often more reliable.
+        const opened = window.open(mailtoUrl, "_blank", "noopener,noreferrer");
+
+        if (!opened) {
+            const a = document.createElement("a");
+            a.href = mailtoUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
         }
 
         toast({
