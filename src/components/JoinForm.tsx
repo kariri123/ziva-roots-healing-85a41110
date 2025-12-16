@@ -54,7 +54,7 @@ const JoinForm = ({ trigger }: JoinFormProps) => {
             }`
         );
 
-        window.location.href = `mailto:enquiries@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:joinus@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
 
         toast({
             title: "Email client opened",
