@@ -54,26 +54,19 @@ const JoinForm = ({ trigger }: JoinFormProps) => {
             }`
         );
 
-        const mailtoUrl = `mailto:joinus@zivakwawakabva.co.zw?subject=${subject}&body=${body}`;
+        const to = encodeURIComponent("joinus@zivakwawakabva.co.zw");
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
 
-        // Note: Some embedded previews (iframes) can block direct mailto navigation.
-        // Opening it as a new tab/window is often more reliable.
-        const opened = window.open(mailtoUrl, "_blank", "noopener,noreferrer");
+        // Open Gmail compose in a new tab (more reliable than mailto in embedded previews)
+        const opened = window.open(gmailUrl, "_blank", "noopener,noreferrer");
 
         if (!opened) {
-            const a = document.createElement("a");
-            a.href = mailtoUrl;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.style.display = "none";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            window.location.href = gmailUrl;
         }
 
         toast({
-            title: "Email client opened",
-            description: "Please click send in your email app to complete your request.",
+            title: "Gmail compose opened",
+            description: "Please click send in Gmail to complete your request.",
         });
 
         setFormData({ name: "", email: "", phone: "", message: "" });
