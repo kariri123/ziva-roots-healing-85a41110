@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -7,8 +7,18 @@ import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
     const isHomePage = location.pathname === "/";
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 60);
+        };
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        handleScroll();
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     const navLinks = [
         { name: "Home", href: isHomePage ? "#home" : "/", isAnchor: isHomePage },
@@ -18,13 +28,27 @@ const Navbar = () => {
         { name: "Contact", href: isHomePage ? "#contact" : "/#contact", isAnchor: isHomePage },
     ];
 
+    const isTransparent = isHomePage && !scrolled;
+
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+        <nav
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+                isTransparent
+                    ? "bg-transparent border-b border-transparent"
+                    : "bg-white/95 backdrop-blur-md border-b border-border/50 shadow-soft"
+            }`}
+        >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-20 items-center justify-between">
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-3">
-                        <img src={logo} alt="Ziva Kwawakabva" className="h-12 w-auto" />
+                        <img
+                            src={logo}
+                            alt="Ziva Kwawakabva"
+                            className={`h-12 w-auto transition-all duration-300 ${
+                                isTransparent ? "brightness-0 invert" : ""
+                            }`}
+                        />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -34,7 +58,11 @@ const Navbar = () => {
                                 <a
                                     key={link.name}
                                     href={link.href}
-                                    className="text-foreground/80 font-medium transition-colors hover:text-primary"
+                                    className={`font-medium transition-colors ${
+                                        isTransparent
+                                            ? "text-white/90 hover:text-white"
+                                            : "text-foreground/80 hover:text-primary"
+                                    }`}
                                 >
                                     {link.name}
                                 </a>
@@ -42,7 +70,11 @@ const Navbar = () => {
                                 <Link
                                     key={link.name}
                                     to={link.href}
-                                    className="text-foreground/80 font-medium transition-colors hover:text-primary"
+                                    className={`font-medium transition-colors ${
+                                        isTransparent
+                                            ? "text-white/90 hover:text-white"
+                                            : "text-foreground/80 hover:text-primary"
+                                    }`}
                                 >
                                     {link.name}
                                 </Link>
@@ -51,7 +83,15 @@ const Navbar = () => {
 
                         <JoinForm
                             trigger={
-                                <Button variant="earth" size="sm">
+                                <Button
+                                    variant={isTransparent ? "outline" : "earth"}
+                                    size="sm"
+                                    className={
+                                        isTransparent
+                                            ? "border-white/60 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-primary"
+                                            : ""
+                                    }
+                                >
                                     Join Us
                                 </Button>
                             }
@@ -62,7 +102,9 @@ const Navbar = () => {
                     <button
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Toggle navigation menu"
-                        className="md:hidden p-2 text-foreground focus:outline-none focus:ring-2 focus:ring-white/70 rounded"
+                        className={`md:hidden p-2 focus:outline-none focus:ring-2 focus:ring-white/70 rounded transition-colors ${
+                            isTransparent ? "text-white" : "text-foreground"
+                        }`}
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
@@ -70,7 +112,7 @@ const Navbar = () => {
 
                 {/* Mobile Navigation */}
                 {isOpen && (
-                    <div className="md:hidden mt-2 border-t border-border py-4">
+                    <div className="md:hidden mt-2 border-t border-border/50 py-4 bg-white/95 backdrop-blur-md rounded-b-xl">
                         <div className="flex flex-col gap-3">
                             {navLinks.map((link) =>
                                 link.isAnchor ? (

@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import JoinForm from "./JoinForm";
+import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
 /*                                Static Data                                 */
@@ -8,23 +9,26 @@ import JoinForm from "./JoinForm";
 const CONTACT_METHODS = [
     {
         id: "email",
-        icon: "📧",
+        icon: Mail,
         title: "Email Us",
         content: "enquiries@zivakwawakabva.co.zw",
+        href: "mailto:enquiries@zivakwawakabva.co.zw",
         description: "Reach out for inquiries about our programs",
     },
     {
-        id: "social",
-        icon: "📱",
-        title: "Follow Us",
-        content: "Facebook: Ziva Kwawakabva Trust",
-        description: "Stay updated with our latest activities",
+        id: "phone",
+        icon: Phone,
+        title: "Call Us",
+        content: "+263 773 658 709",
+        href: "tel:+263773658709",
+        description: "Speak directly with our team",
     },
     {
         id: "location",
-        icon: "🌍",
+        icon: MapPin,
         title: "Visit Us",
         content: "Zimbabwe",
+        href: null,
         description: "Connect with our local community",
     },
 ] as const;
@@ -37,58 +41,81 @@ const Contact = () => {
     return (
         <section
             id="contact"
-            className="bg-gradient-earth px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+            className="relative overflow-hidden bg-gradient-to-br from-[hsl(25,35%,28%)] via-[hsl(20,30%,22%)] to-[hsl(15,40%,32%)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
             aria-labelledby="contact-heading"
         >
-            <div className="mx-auto max-w-4xl text-center">
+            {/* Decorative circles */}
+            <div className="pointer-events-none absolute -top-40 -right-40 h-80 w-80 rounded-full bg-white/[0.03] blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-white/[0.03] blur-3xl" />
+
+            <div className="relative mx-auto max-w-4xl text-center">
                 {/* Header */}
-                <header className="mb-12 sm:mb-16">
+                <header className="mb-14 sm:mb-18">
+                    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/70 backdrop-blur-sm">
+                        Get in Touch
+                    </div>
                     <h2
                         id="contact-heading"
-                        className="mb-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl"
+                        className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
                     >
                         Connect With Us
                     </h2>
-                    <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-                        Ready to begin your journey of discovery and healing? We’re here to
+                    <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+                        Ready to begin your journey of discovery and healing? We're here to
                         walk alongside you.
                     </p>
                 </header>
 
                 {/* Contact Methods */}
-                <div className="mb-12 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-                    {CONTACT_METHODS.map((method) => (
-                        <Card
-                            key={method.id}
-                            className="h-full rounded-2xl border-white/20 bg-white/10 backdrop-blur transition-all duration-300 hover:bg-white/20"
-                        >
-                            <CardHeader className="flex flex-col items-center">
-                                <div className="mb-2 text-4xl" aria-hidden>
-                                    {method.icon}
-                                </div>
-                                <CardTitle className="text-white">
-                                    {method.title}
-                                </CardTitle>
-                            </CardHeader>
+                <div className="mb-14 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+                    {CONTACT_METHODS.map((method) => {
+                        const Icon = method.icon;
+                        const Wrapper = method.href ? "a" : "div";
+                        const wrapperProps = method.href
+                            ? {
+                                  href: method.href,
+                                  className:
+                                      "block h-full rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-6 text-left transition-all duration-300 hover:bg-white/[0.08] hover:border-white/20 hover:-translate-y-1 hover:shadow-earth group no-underline",
+                              }
+                            : {
+                                  className:
+                                      "block h-full rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-6 text-left",
+                              };
 
-                            <CardContent className="text-center">
-                                <p className="mb-2 font-semibold text-white">
+                        return (
+                            <Wrapper key={method.id} {...wrapperProps}>
+                                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white ring-1 ring-white/10">
+                                    <Icon size={20} strokeWidth={1.5} />
+                                </div>
+                                <h3 className="mb-1 text-lg font-semibold text-white">
+                                    {method.title}
+                                </h3>
+                                <p className="mb-2 font-medium text-white/90">
                                     {method.content}
                                 </p>
-                                <p className="text-sm text-white/80">
+                                <p className="text-sm text-white/60">
                                     {method.description}
                                 </p>
-                            </CardContent>
-                        </Card>
-                    ))}
+                                {method.href && (
+                                    <div className="mt-4 flex items-center gap-1 text-sm font-medium text-white/50 transition-colors group-hover:text-white/80">
+                                        <span>Reach out</span>
+                                        <ArrowUpRight
+                                            size={14}
+                                            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        />
+                                    </div>
+                                )}
+                            </Wrapper>
+                        );
+                    })}
                 </div>
 
                 {/* Call to Action */}
-                <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur sm:p-8">
-                    <h3 className="mb-3 text-xl font-bold text-white sm:text-2xl">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm sm:p-10">
+                    <h3 className="mb-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
                         Start Your Journey Today
                     </h3>
-                    <p className="mx-auto mb-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+                    <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
                         Whether you're seeking to understand your roots, heal from trauma,
                         or learn sustainable practices, we invite you to connect with our
                         community.
@@ -98,14 +125,7 @@ const Contact = () => {
                         trigger={
                             <button
                                 type="button"
-                                className="
-                  inline-flex items-center justify-center rounded-md
-                  border-2 border-white px-8 py-3 text-base font-medium text-white
-                  transition-all duration-300
-                  hover:bg-white hover:text-primary
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70
-                  sm:text-lg
-                "
+                                className="inline-flex items-center justify-center rounded-lg border-2 border-white/40 bg-white/10 px-8 py-3.5 text-base font-medium text-white transition-all duration-300 hover:bg-white hover:text-[hsl(25,35%,28%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:text-lg"
                             >
                                 Get Started
                             </button>
