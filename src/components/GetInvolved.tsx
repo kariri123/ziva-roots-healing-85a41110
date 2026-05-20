@@ -1,38 +1,83 @@
-import { Heart, Users, HandHeart, Package, ArrowRight } from "lucide-react";
+import { Heart, Users, HandHeart, Package, ArrowRight, MessageCircle, Mail } from "lucide-react";
 import bg from "@/assets/gallery/community2.jpg";
 import JoinForm from "./JoinForm";
 import { Button } from "@/components/ui/button";
 
-const PATHS = [
+const WHATSAPP = "https://wa.me/263773658709";
+const EMAIL = "enquiries@zivakwawakabva.co.zw";
+
+type PathAction =
+  | { kind: "email"; subject: string; body: string }
+  | { kind: "whatsapp"; text: string }
+  | { kind: "join" };
+
+const PATHS: {
+  n: string;
+  title: string;
+  desc: string;
+  icon: typeof Heart;
+  cta: string;
+  ctaIcon: typeof Mail;
+  action: PathAction;
+}[] = [
   {
     n: "01",
     title: "Give a Donation",
     desc: "Support the work of healing land, people, and ancestral memory.",
     icon: Heart,
-    action: "donate" as const,
+    cta: "Donate via email",
+    ctaIcon: Mail,
+    action: {
+      kind: "email",
+      subject: "I would like to donate to Ziva Kwawakabva",
+      body: "Hello,\n\nI would like to make a donation. Please share donation details.\n\nName:\nAmount (optional):\nMessage:\n\nThank you.",
+    },
   },
   {
     n: "02",
     title: "Become a Volunteer",
     desc: "Walk with us — share your hands, your craft, your time on the ground.",
     icon: HandHeart,
-    action: "volunteer" as const,
+    cta: "Reach out on WhatsApp",
+    ctaIcon: MessageCircle,
+    action: {
+      kind: "whatsapp",
+      text: "Hello Ziva Kwawakabva, I would like to volunteer with your community.",
+    },
   },
   {
     n: "03",
     title: "Join Our Community",
     desc: "Step into the circle. Learn, unlearn, and grow alongside us.",
     icon: Users,
-    action: "join" as const,
+    cta: "Open join form",
+    ctaIcon: ArrowRight,
+    action: { kind: "join" },
   },
   {
     n: "04",
     title: "Send Supplies",
     desc: "Seeds, tools, and books — practical gifts that grow into futures.",
     icon: Package,
-    action: "supplies" as const,
+    cta: "Coordinate by email",
+    ctaIcon: Mail,
+    action: {
+      kind: "email",
+      subject: "I would like to send supplies",
+      body: "Hello,\n\nI would like to send supplies (seeds / tools / books / other). Please share shipping details.\n\nName:\nLocation:\nItems:\n\nThank you.",
+    },
   },
 ];
+
+const actionHref = (a: PathAction): string | null => {
+  if (a.kind === "email") {
+    return `mailto:${EMAIL}?subject=${encodeURIComponent(a.subject)}&body=${encodeURIComponent(a.body)}`;
+  }
+  if (a.kind === "whatsapp") {
+    return `${WHATSAPP}?text=${encodeURIComponent(a.text)}`;
+  }
+  return null;
+};
 
 const GetInvolved = () => {
   return (
@@ -47,7 +92,7 @@ const GetInvolved = () => {
         aria-hidden
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-[hsl(25,40%,12%)]/88" />
+      <div className="absolute inset-0 -z-10 bg-[hsl(25,40%,10%)]/92" />
 
       <div className="relative mx-auto max-w-7xl">
         <header className="mx-auto mb-14 max-w-3xl text-center">
@@ -66,31 +111,46 @@ const GetInvolved = () => {
         </header>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PATHS.map(({ n, title, desc, icon: Icon }) => (
-            <div
-              key={n}
-              className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.1] hover:shadow-earth"
-            >
-              <div className="mb-4 flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-white ring-1 ring-white/15">
-                  <Icon size={22} strokeWidth={1.5} />
+          {PATHS.map(({ n, title, desc, icon: Icon, cta, ctaIcon: CtaIcon, action }) => {
+            const href = actionHref(action);
+            const ctaInner = (
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors group-hover:text-[hsl(15,55%,45%)]">
+                <CtaIcon size={14} />
+                {cta}
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              </span>
+            );
+
+            return (
+              <div
+                key={n}
+                className="group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-earth"
+              >
+                <div className="mb-4 flex items-start justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
+                    <Icon size={22} strokeWidth={1.5} />
+                  </div>
+                  <span className="font-serif text-3xl font-bold text-primary/20 transition-colors group-hover:text-primary/40">
+                    {n}
+                  </span>
                 </div>
-                <span className="font-serif text-3xl font-bold text-white/30 group-hover:text-white/50 transition-colors">
-                  {n}
-                </span>
+                <h3 className="mb-2 text-lg font-semibold text-foreground sm:text-xl">{title}</h3>
+                <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                {action.kind === "join" ? (
+                  <JoinForm trigger={<button type="button">{ctaInner}</button>} />
+                ) : (
+                  <a
+                    href={href!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex"
+                  >
+                    {ctaInner}
+                  </a>
+                )}
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-white sm:text-xl">{title}</h3>
-              <p className="mb-6 flex-1 text-sm leading-relaxed text-white/70">{desc}</p>
-              <JoinForm
-                trigger={
-                  <button className="inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white">
-                    Reach out
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                  </button>
-                }
-              />
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-12 text-center">

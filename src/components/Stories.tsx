@@ -12,6 +12,7 @@ const STORIES = [
     title: "What if dancing on the soil could heal a community?",
     excerpt:
       "How traditional movement, drumming, and shared breath are helping villages process generations of unspoken grief.",
+    href: "/gallery",
   },
   {
     img: s2,
@@ -20,6 +21,7 @@ const STORIES = [
     title: "Indigenous seeds: the quiet revolution underfoot",
     excerpt:
       "Reviving heirloom varieties that our grandmothers protected — and what they teach us about resilience.",
+    href: "/gallery",
   },
   {
     img: s3,
@@ -28,6 +30,7 @@ const STORIES = [
     title: "Appreciation as a portal to belonging",
     excerpt:
       "Stories from our most recent gathering, where strangers became kin around a single shared question.",
+    href: "/gallery",
   },
 ];
 
@@ -62,9 +65,10 @@ const Stories = () => {
 
         <div className="grid gap-8 md:grid-cols-3">
           {STORIES.map((s) => (
-            <article
+            <Link
+              to={s.href}
               key={s.title}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-earth"
+              className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-earth focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
@@ -93,7 +97,7 @@ const Stories = () => {
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
