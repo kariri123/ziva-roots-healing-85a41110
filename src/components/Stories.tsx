@@ -12,7 +12,7 @@ const STORIES = [
     title: "What if dancing on the soil could heal a community?",
     excerpt:
       "How traditional movement, drumming, and shared breath are helping villages process generations of unspoken grief.",
-    href: "/gallery#healing",
+    href: "/gallery",
   },
   {
     img: s2,
@@ -21,7 +21,7 @@ const STORIES = [
     title: "Indigenous seeds: the quiet revolution underfoot",
     excerpt:
       "Reviving heirloom varieties that our grandmothers protected — and what they teach us about resilience.",
-    href: "/gallery#seedfare",
+    href: "/gallery",
   },
   {
     img: s3,
@@ -30,7 +30,7 @@ const STORIES = [
     title: "Appreciation as a portal to belonging",
     excerpt:
       "Stories from our most recent gathering, where strangers became kin around a single shared question.",
-    href: "/gallery#community",
+    href: "/gallery",
   },
 ];
 
