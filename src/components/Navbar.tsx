@@ -41,13 +41,15 @@ const Navbar = () => {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-20 items-center justify-between">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-3">
+                    <Link to="/" className="group flex items-center gap-3">
                         <img
                             src={logo}
                             alt="Ziva Kwawakabva"
                             className={`h-12 w-auto transition-all duration-300 ${
-                                isTransparent ? "brightness-0 invert" : ""
-                            }`}
+                                isTransparent
+                                    ? "brightness-0 invert opacity-95 [filter:brightness(0)_invert(1)_drop-shadow(0_2px_6px_rgba(0,0,0,0.45))]"
+                                    : ""
+                            } group-hover:scale-[1.03]`}
                         />
                     </Link>
 
