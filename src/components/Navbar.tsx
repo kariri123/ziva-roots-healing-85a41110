@@ -1,24 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.jpg";
 import JoinForm from "./JoinForm";
 import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
-    const isHomePage = location.pathname === "/";
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 60);
-        };
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    const isHomePage = location.pathname === "/";
 
     const navLinks = [
         { name: "Home", href: isHomePage ? "#home" : "/", isAnchor: isHomePage },
@@ -28,16 +19,8 @@ const Navbar = () => {
         { name: "Contact", href: isHomePage ? "#contact" : "/#contact", isAnchor: isHomePage },
     ];
 
-    const isTransparent = isHomePage && !scrolled;
-
     return (
-        <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                isTransparent
-                    ? "bg-transparent border-b border-transparent"
-                    : "bg-white/95 backdrop-blur-md border-b border-border/50 shadow-soft"
-            }`}
-        >
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border/50 shadow-soft">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-20 items-center justify-between">
                     {/* Logo */}
@@ -45,11 +28,7 @@ const Navbar = () => {
                         <img
                             src={logo}
                             alt="Ziva Kwawakabva"
-                            className={`h-12 w-auto transition-all duration-300 ${
-                                isTransparent
-                                    ? "[filter:drop-shadow(0_2px_8px_rgba(0,0,0,0.55))]"
-                                    : ""
-                            } group-hover:scale-[1.03]`}
+                            className="h-12 w-auto transition-all duration-300 group-hover:scale-[1.03]"
                         />
                     </Link>
 
@@ -60,11 +39,7 @@ const Navbar = () => {
                                 <a
                                     key={link.name}
                                     href={link.href}
-                                    className={`font-medium transition-colors ${
-                                        isTransparent
-                                            ? "text-white/90 hover:text-white"
-                                            : "text-foreground/80 hover:text-primary"
-                                    }`}
+                                    className="font-medium text-foreground/80 transition-colors hover:text-primary"
                                 >
                                     {link.name}
                                 </a>
@@ -72,11 +47,7 @@ const Navbar = () => {
                                 <Link
                                     key={link.name}
                                     to={link.href}
-                                    className={`font-medium transition-colors ${
-                                        isTransparent
-                                            ? "text-white/90 hover:text-white"
-                                            : "text-foreground/80 hover:text-primary"
-                                    }`}
+                                    className="font-medium text-foreground/80 transition-colors hover:text-primary"
                                 >
                                     {link.name}
                                 </Link>
@@ -85,15 +56,7 @@ const Navbar = () => {
 
                         <JoinForm
                             trigger={
-                                <Button
-                                    variant={isTransparent ? "outline" : "earth"}
-                                    size="sm"
-                                    className={
-                                        isTransparent
-                                            ? "border-white/60 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-primary"
-                                            : ""
-                                    }
-                                >
+                                <Button variant="earth" size="sm">
                                     Join Us
                                 </Button>
                             }
@@ -104,9 +67,7 @@ const Navbar = () => {
                     <button
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Toggle navigation menu"
-                        className={`md:hidden p-2 focus:outline-none focus:ring-2 focus:ring-white/70 rounded transition-colors ${
-                            isTransparent ? "text-white" : "text-foreground"
-                        }`}
+                        className="md:hidden p-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 rounded transition-colors"
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>

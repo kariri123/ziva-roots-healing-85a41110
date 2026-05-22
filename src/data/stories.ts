@@ -1,6 +1,6 @@
-import s1 from "@/assets/gallery/healing-1.jpg";
+import s1 from "@/assets/gallery/h2.jpg";
 import s2 from "@/assets/gallery/seedfare seeds.jpg";
-import s3 from "@/assets/gallery/team launch.jpg";
+import s3 from "@/assets/gallery/comm2.jpg";
 
 export type Story = {
   slug: string;
@@ -33,7 +33,7 @@ export const STORIES: Story[] = [
     slug: "indigenous-seeds",
     img: s2,
     date: "Feb 2026",
-    tag: "Seedfare",
+    tag: "Seedfaire",
     title: "Indigenous seeds: the quiet revolution underfoot",
     excerpt:
       "Reviving heirloom varieties that our grandmothers protected — and what they teach us about resilience.",

@@ -39,7 +39,7 @@ const NaturalLaw = () => {
         {/* Content */}
         <div className="max-w-4xl mx-auto px-6 py-16">
           <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-            We teach and practice the wisdom of natural laws that govern sustainable 
+            We teach and practice the wisdom of natural laws that govern regeneration
             living and harmony. By understanding nature's principles, we learn to live 
             in balance with ourselves, our communities, and the earth.
           </p>
@@ -79,7 +79,7 @@ const NaturalLaw = () => {
             <div className="bg-muted/50 rounded-2xl p-6">
               <Waves className="text-primary w-10 h-10 mb-4" />
               <h3 className="text-xl font-semibold text-foreground mb-2">
-                Sustainable Living Workshops
+                Regenerative Living Workshops
               </h3>
               <p className="text-muted-foreground">
                 Practical skills for living in harmony with the environment, 
@@ -98,7 +98,7 @@ const NaturalLaw = () => {
             </h2>
             <p className="text-white/90 mb-6 max-w-xl mx-auto">
               Join us in learning to live in harmony with natural law 
-              and discover a more balanced, sustainable way of being.
+              and discover a more balanced, regenarative way of being.
             </p>
             <JoinForm
               trigger={

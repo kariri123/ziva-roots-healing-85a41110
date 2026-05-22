@@ -8,10 +8,26 @@ import community2 from "@/assets/gallery/community2.jpg";
 import community from "@/assets/gallery/community.jpg";
 import seeds1 from "@/assets/gallery/seeds1.jpg";
 import seeds2 from "@/assets/gallery/seeds2.jpg";
-import naturalLaw1 from "@/assets/gallery/natural-law-1.jpg";
+import naturalLaw1 from "@/assets/gallery/healing-1.jpg";
 import naturalLaw2 from "@/assets/gallery/natural-law-2.jpg";
 import  manure1 from "@/assets/gallery/manure1.jpg"; // New image 1
 import holistic from "@/assets/gallery/holistic.jpg"; // New image 2
+import comm3 from "@/assets/gallery/comm2.jpg";
+import hllm from "@/assets/gallery/hllmtraining.jpg";
+import hllm2 from "@/assets/gallery/bomafence.jpg";
+import seeds3 from "@/assets/gallery/crop2.jpg";
+import crops from "@/assets/gallery/h2.jpg";
+import crops2 from "@/assets/gallery/zk3.jpg";
+import crops3 from "@/assets/gallery/zk6.jpg";
+import comm4 from "@/assets/gallery/commengage.jpg";
+import hllm3 from "@/assets/gallery/hllmtraining3.jpg";
+import hllm4 from "@/assets/gallery/water table recharchiging.jpg";
+import hllm5 from "@/assets/gallery/hllmvisit.jpg";
+import hllm6 from "@/assets/gallery/demonstration.jpg";
+import school from "@/assets/gallery/school.jpg";
+import school2 from "@/assets/gallery/schcool2.jpg";
+
+
 
 const categories = [
   {
@@ -20,14 +36,25 @@ const categories = [
     images: [
       { src: community2, alt: "Discovering ancestral heritage through community dialogue" },
       { src: community, alt: "Elders in the community" },
+        { src: comm3, alt: " community training" },
+        { src: comm4, alt: " community engagement" },
+        { src:school, alt: " community engagement" },
+        { src:school2, alt: " community engagement" },
+
+
     ],
   },
   {
     id: "healing",
-    name: "Seeds ",
+    name: "Seeds and crops ",
     images: [
       { src: seeds1, alt: "Community seed showcasing" },
       { src: seeds2, alt: "variety seeds showcasing" },
+        { src: seeds3, alt: "variety seeds showcasing" },
+        { src: crops, alt: "field showcasing" },
+        { src: crops2, alt: "maize field showcasing" },
+        { src: crops3, alt: "organic honey" },
+
     ],
   },
   {
@@ -42,8 +69,17 @@ const categories = [
     id: "agroecology",
     name: "Landscaping & Holistic Management",
     images: [
-      { src: manure1, alt: "Sustainable organic manure" },
+      { src: manure1, alt: "Regenerative organic manure" },
+        { src: hllm, alt: "HLLM Training" },
       { src: holistic, alt: "Permaculture " },
+        { src: hllm2, alt: "Boma Fence donation " },
+        { src: hllm3, alt: "HLLM Training " },
+        { src: hllm4, alt: "Participants appreciating the water table recharging technic if we farm and grass. " },
+        { src: hllm5, alt: "Kraal Visit " },
+        { src: hllm6, alt: "HLLM Demonstration at the kraal " },
+
+
+
     ],
   },
 ];

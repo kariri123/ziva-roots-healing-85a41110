@@ -28,7 +28,7 @@ const SERVICES = [
         id: "natural-law",
         title: "Natural Law Appreciation",
         description:
-            "Teaching and practicing the wisdom of natural laws that govern sustainable living and harmony.",
+            "Teaching and practicing the wisdom of natural laws that govern regenerative living and harmony.",
         icon: Leaf,
         link: "/services/natural-law",
     },
@@ -36,7 +36,7 @@ const SERVICES = [
         id: "agroecology",
         title: "Landscape, Holistic Management",
         description:
-            "Transforming landscapes through sustainable agricultural practices that honor traditional knowledge.",
+            "Transforming landscapes through regenerative agricultural practices that honor traditional knowledge.",
         icon: Sun,
         link: "/services/agroecology",
     },
@@ -109,7 +109,7 @@ const About = () => {
                         <p className="text-base leading-relaxed text-white/80 sm:text-lg">
                             Through community-centered practices, we foster environments where
                             people can explore their identity, heal from trauma, and build
-                            sustainable relationships with the land and each other.
+                            regenarative relationships with the land and each other.
                         </p>
                     </div>
                 </div>

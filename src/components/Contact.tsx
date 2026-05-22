@@ -19,8 +19,8 @@ const CONTACT_METHODS = [
         id: "phone",
         icon: Phone,
         title: "Call Us",
-        content: "+263 773 658 709",
-        href: "tel:+263773658709",
+        content: "+263 712 354 515",
+        href: "tel:+263712354515",
         description: "Speak directly with our team",
     },
     {
@@ -117,7 +117,7 @@ const Contact = () => {
                     </h3>
                     <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
                         Whether you're seeking to understand your roots, heal from trauma,
-                        or learn sustainable practices, we invite you to connect with our
+                        or learn regenarative practices, we invite you to connect with our
                         community.
                     </p>
 

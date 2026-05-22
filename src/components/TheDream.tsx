@@ -1,4 +1,4 @@
-import rural from "@/assets/gallery/rural.jpg";
+import rural from "@/assets/gallery/team launch.jpg";
 import roots from "@/assets/gallery/rootsc.jpg";
 import seeds from "@/assets/gallery/seeds1.jpg";
 
@@ -52,7 +52,7 @@ const TheDream = () => {
                 className="col-span-2 row-span-3 h-full w-full rounded-2xl object-cover shadow-soft"
               />
               <div className="col-span-4 row-span-2 rounded-2xl bg-gradient-earth p-6 text-white shadow-earth flex flex-col justify-center">
-                <div className="text-3xl font-bold sm:text-4xl">21+ Years</div>
+                <div className="text-3xl font-bold sm:text-4xl">9+ Years</div>
                 <div className="text-sm uppercase tracking-widest opacity-80">Of patient remembering</div>
               </div>
             </div>

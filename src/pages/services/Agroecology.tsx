@@ -68,7 +68,7 @@ const Agroecology = () => {
                 Water Management
               </h3>
               <p className="text-muted-foreground">
-                Implementing rainwater harvesting, swales, and sustainable 
+                Implementing rainwater harvesting, swales, and regenerative
                 irrigation systems for water security.
               </p>
             </div>
@@ -93,7 +93,7 @@ const Agroecology = () => {
               Grow with Us
             </h2>
             <p className="text-white/90 mb-6 max-w-xl mx-auto">
-              Learn sustainable farming practices and help us create 
+              Learn regenarative farming practices and help us create
               food security for communities while healing the land.
             </p>
             <JoinForm

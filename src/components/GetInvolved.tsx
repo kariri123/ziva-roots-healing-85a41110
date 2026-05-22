@@ -1,9 +1,9 @@
 import { Heart, Users, HandHeart, Package, ArrowRight, MessageCircle, Mail } from "lucide-react";
-import bg from "@/assets/gallery/community2.jpg";
+import bg from "@/assets/gallery/rootsc.jpg";
 import JoinForm from "./JoinForm";
 import { Button } from "@/components/ui/button";
 
-const WHATSAPP = "https://wa.me/263773658709";
+const WHATSAPP = "https://wa.me/263712354515";
 const EMAIL = "enquiries@zivakwawakabva.co.zw";
 
 type PathAction =
