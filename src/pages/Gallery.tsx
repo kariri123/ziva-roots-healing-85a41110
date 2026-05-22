@@ -38,8 +38,8 @@ const categories = [
       { src: community, alt: "Elders in the community" },
         { src: comm3, alt: " community training" },
         { src: comm4, alt: " community engagement" },
-        { src:school, alt: " community engagement" },
-        { src:school2, alt: " community engagement" },
+        { src:school, alt: " school engagement" },
+        { src:school2, alt: " school engagement" },
 
 
     ],
